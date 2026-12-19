@@ -58,7 +58,7 @@ O SDK é importado por URL versionada em `public/src/firebase.js`. Ao atualizar:
 1. Extrair o restante do JavaScript inline de `index.html` para módulos.
 2. Implementar/testar fallback de login por redirect para mobile.
 3. Adicionar formatter/lint e screenshots de regressão.
-4. Criar página 404 coerente ou remover rewrite global se houver rotas reais.
+4. Página 404 coerente criada; reavaliar a rewrite global somente quando houver roteamento real e rotas que precisem de fallback distinto.
 5. Migrar assets para nomes com hash e cache `immutable`.
 6. Integrar error tracking sem conteúdo pessoal e alertas de orçamento/uso.
 

@@ -319,6 +319,16 @@ test("PWA possui manifest, shell offline e cache restrito à própria origem", (
 	assert.match(pwa, /root\.isSecureContext/);
 });
 
+test("página 404 mantém a identidade do Timekeeper e não usa o boilerplate do Firebase", () => {
+	const notFound = read("public/404.html");
+	assert.match(notFound, /<html lang="pt-BR">/);
+	assert.match(notFound, /<title>Timekeeper · Página não encontrada<\/title>/);
+	assert.match(notFound, /href="\/"/);
+	assert.match(notFound, /id="requested-path"/);
+	assert.doesNotMatch(notFound, /Page Not Found/);
+	assert.doesNotMatch(notFound, /Firebase Command-Line Interface/);
+});
+
 test("timeline deriva ocorrências sem persistir uma cópia", () => {
 	const html = read("public/index.html");
 	const client = read("public/src/firebase.js");

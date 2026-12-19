@@ -253,8 +253,8 @@ O expediente é modelado como recorrência de segunda a sexta, iniciando às 08:
 
 O `firebase.json` publica `public/` e reescreve qualquer rota para `index.html`.
 Isso dá comportamento SPA e permite os links públicos `/p/...`; o cliente reconhece
-essas rotas sem introduzir um roteador. `public/404.html` raramente é alcançado por
-causa da rewrite global.
+essas rotas sem introduzir um roteador. `public/404.html` mantém uma resposta
+coerente para arquivos ausentes, previews e configurações que desabilitem a rewrite.
 
 ## Decisões e trade-offs
 

@@ -48,16 +48,16 @@ sem interromper a experiência de visitantes ou a sincronização atual pelo Fir
 - [x] Fase 4 — timeline
 - [x] Fase 5A — notificações locais
 - [x] Fase 5B — push confiável (ativação remota depende de configuração e deploy)
-- [ ] Fase 6 — mini-checklists nos contadores
+- [x] Fase 6 — mini-checklists nos contadores
 - [x] Fase 7 — modo de foco (zen screen)
 - [x] Fase 8 — histórico e arquivo de contadores (conquistas)
 - [x] Fase 9 — visualização em grade de calendário
 - [x] Fase 10 — clima dinâmico nos cards
-- [ ] Fase 11 — plano premium & monetização (em desenvolvimento)
-- [ ] Fase 12 — espaços de equipe & colaboração
+- [x] Fase 11 — plano premium & monetização (implementação local concluída; ativação depende de Stripe/deploy)
+- [x] Fase 12 — espaços de equipe & colaboração
 - [x] Fase 13 — paisagens sonoras no modo de foco
-- [ ] Fase 14 — criação via linguagem natural & checklists IA
-- [ ] Fase 15 — links públicos & embeds
+- [x] Fase 14 — criação via linguagem natural & checklists IA
+- [x] Fase 15 — links públicos & embeds (implementação local concluída; Rules/Functions/Hosting precisam ser publicados juntos)
 
 As marcações acima representam implementação, documentação e gates automatizados
 concluídos. A validação manual em navegadores e dispositivos reais permanece no
@@ -505,14 +505,15 @@ Reduzir a fricção de criação e configuração de contadores (Intelligence & 
 Aumentar o alcance social e o crescimento orgânico do produto (Growth & Social Reach), permitindo que contadores e dashboards de equipe sejam compartilhados publicamente via links diretos e incorporados em sites externos, Notions, blogs e portais via iFrame.
 
 ### Escopo MVP
-- **Links Públicos de Leitura (`/p/<token>`)**:
+- **Links Públicos de Leitura (`/p/u/<uid>/c/<counterId>` e `/p/t/<teamId>/c/<counterId>`)**:
   - Configuração de visibilidade `isPublic: true` nos contadores e espaços de equipe.
   - URL de leitura pública que renderiza contadores em tempo real sem exigir autenticação.
 - **Embeds para iFrame**:
   - Gerador de snippet `<iframe src="..." ...></iframe>` com opções de personalização visual (tema escuro, compacto, transparente).
   - Ajuste automático de layout para diferentes larguras de incorporação.
 - **Segurança & Firestore Rules**:
-  - Regra `allow read: if resource.data.isPublic == true;` para acessos não autenticados.
+  - A callable `getPublicCounterData` valida o caminho público e lê com Admin SDK, sem abrir
+    leitura anônima direta nas coleções privadas.
   - Garantia de que contadores privados e dados pessoais permanecem protegidos por UID.
 
 ### Critérios de aceite

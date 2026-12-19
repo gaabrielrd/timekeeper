@@ -86,7 +86,7 @@ configurado. Veja [Desenvolvimento](docs/development.md).
 ├── public/
 │   ├── index.html             # Estrutura, contadores padrão e runtime legado
 │   ├── privacy.html           # Política e controles de privacidade
-│   ├── 404.html               # Página 404 padrão do Firebase
+│   ├── 404.html               # Página 404 coerente com a marca
 │   └── src/
 │       ├── firebase.js        # Auth, Firestore, Storage, contadores e fundos
 │       ├── analytics.js       # Consentimento e carregamento opcional de métricas
